@@ -1,0 +1,97 @@
+<!doctype html>
+<html lang="en-CA">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta name="description" content="A browser-local workbench for researching Canada Media Fund project exports.">
+  <title>Unreleased Worlds Index · CoolCode</title>
+  <link rel="stylesheet" href="./style.css">
+  <script type="module" src="./app.mjs"></script>
+</head>
+<body>
+  <a class="skip" href="#workspace">Skip to project research</a>
+  <header class="mast"><div class="wrap mast-inner">
+    <a class="brand" href="https://coolcode.ca/"><span class="brand-icon" aria-hidden="true">↪</span>CoolCode<span class="domain">.ca</span></a>
+    <a class="mast-link" href="https://cmf-fmc.ca/funded-projects/">CMF project database ↗</a>
+  </div></header>
+  <main>
+    <section class="hero">
+      <div class="wrap hero-inner">
+        <div><p class="label">Canadian media funding</p><h1>Unreleased<br>Worlds Index<span>.</span></h1>
+          <p class="lede">Trace funded games, films, and interactive projects across companies, years, and platforms.</p></div>
+        <div class="intake" id="intake">
+          <h2>Start with a CMF export</h2>
+          <p>Filter the <a href="https://cmf-fmc.ca/funded-projects/" target="_blank" rel="noopener noreferrer">official project database ↗</a>, choose <strong>Export Results</strong>, then open the downloaded file here.</p>
+          <label for="file">Open an XLSX or CSV file</label>
+          <input id="file" type="file" accept=".csv,.xlsx,text/csv,application/vnd.openxmlformats-officedocument.spreadsheetml.sheet">
+          <p class="privacy">Your file stays in this browser tab.</p>
+          <p id="load-note" role="status" aria-live="polite"></p>
+        </div>
+      </div>
+    </section>
+    <div class="wrap work" id="workspace">
+      <p class="scope">A funding record tells you what CMF published about funding. Use the original listing and other evidence to investigate the project's release history.</p>
+      <section class="mapping panel" id="mapping-panel" aria-labelledby="mapping-heading" hidden>
+        <h2 id="mapping-heading">Match the spreadsheet columns</h2>
+        <p>Confirm the title column and match any other available fields. Search always includes the full imported row.</p>
+        <form id="mapping-form">
+          <label>Header row <select id="header-row"></select></label>
+          <div class="filters" id="mapping-fields"></div>
+          <button type="submit">Apply columns</button>
+          <button type="button" id="cancel-mapping" class="plain">Cancel</button>
+          <p id="mapping-error" role="alert"></p>
+        </form>
+      </section>
+      <div id="explorer" hidden>
+        <section class="panel search-panel" aria-labelledby="search-heading">
+          <div class="spread"><h2 id="search-heading">Search your export</h2>
+            <div class="line-actions"><button class="plain" id="change-mapping" type="button">Column settings</button><button class="plain" id="clear-file" type="button">Remove file</button></div>
+          </div>
+          <p id="file-info" class="muted"></p>
+          <label for="query">Search projects, companies and recorded fields</label>
+          <input id="query" type="search" maxlength="240" placeholder='Try "interactive", "game", or a studio name' autocomplete="off">
+          <div id="suggestions" class="chips" aria-label="Suggested searches">
+            <button class="plain" type="button" data-search="game">Games</button>
+            <button class="plain" type="button" data-search="web">Web projects</button>
+            <button class="plain" type="button" data-search="prototyp">Prototypes</button>
+            <button class="plain" type="button" data-search="application">Applications</button>
+          </div>
+          <div class="filters" id="filters"></div>
+          <button id="clear-search" class="plain" type="button">Clear search and filters</button>
+        </section>
+        <div class="layout">
+          <section aria-labelledby="results-heading">
+            <div class="spread result-head">
+              <div><h2 id="results-heading" tabindex="-1">Project rows</h2><p id="result-count" role="status" aria-live="polite"></p></div>
+              <label>Sort
+                <select id="sort"><option value="source">Export order</option><option value="recent">Fiscal year, newest</option><option value="old">Fiscal year, oldest</option><option value="name">Title, A–Z</option></select>
+              </label>
+            </div>
+            <div id="cards"></div>
+            <nav id="pages" aria-label="Results pages" hidden><button class="plain" id="previous" type="button">← Previous</button><span id="page-number"></span><button class="plain" id="next" type="button">Next →</button></nav>
+          </section>
+          <aside aria-label="Research tools">
+            <section class="panel"><h2>Fiscal years</h2><p class="muted">Current matches before the fiscal-year filter. Choose a year to narrow the view.</p><div id="years" class="years"></div></section>
+            <section class="panel queue-panel"><h2>Research queue</h2><p class="muted" id="queue-info">Pin rows to keep them handy until you close the tab.</p><ul id="queue"></ul></section>
+          </aside>
+        </div>
+      </div>
+      <section id="welcome" aria-labelledby="workflow-heading">
+        <h2 id="workflow-heading">Follow a project's trail</h2>
+        <div class="welcome-grid">
+          <div class="panel"><h3>Start with a program</h3><p>Try a fiscal year from the early 2010s and look under interactive media, games, or prototyping on the CMF site.</p></div>
+          <div class="panel"><h3>Look across stages</h3><p>Search a title or studio across years. The same project may have development and production rows.</p></div>
+          <div class="panel"><h3>Verify the release</h3><p>Open the official listing, then compare a producer's catalogue, storefront history and archived sites.</p></div>
+        </div>
+      </section>
+    </div>
+  </main>
+  <footer class="wrap"><p>Independent CoolCode research tool for exports from the <a href="https://cmf-fmc.ca/funded-projects/">Canada Media Fund Funded Projects Database</a>. <a href="https://cmf-fmc.ca/legal/">CMF terms of use</a>.</p><p><a href="https://github.com/jsdyer/unreleased">Source and import notes ↗</a></p></footer>
+  <dialog id="record" aria-labelledby="record-title">
+    <div class="spread"><div><p class="label">Imported funding row</p><h2 id="record-title"></h2></div><form method="dialog"><button type="submit" class="plain">Close</button></form></div>
+    <p id="record-source" class="muted"></p>
+    <div class="line-actions" id="record-actions"></div>
+    <dl id="record-data"></dl>
+  </dialog>
+</body>
+</html>
