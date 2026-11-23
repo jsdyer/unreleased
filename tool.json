@@ -1,0 +1,21 @@
+{
+  "id": "unreleased",
+  "title": "The Unreleased Worlds Index",
+  "description": "Search a Canada Media Fund export for funded games, films and digital projects.",
+  "category": "media",
+  "tags": [
+    "cmf",
+    "archived",
+    "projects",
+    "games"
+  ],
+  "icon": "gamepad-2",
+  "url": "/unreleased/",
+  "source": "https://github.com/jsdyer/unreleased",
+  "hosting": "project",
+  "access": "browser",
+  "data_info": {
+    "mode": "local",
+    "detail": "The tool reads the Canada Media Fund project export you select on your device."
+  }
+}

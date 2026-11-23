@@ -1,5 +1,9 @@
 # Unreleased Worlds Index
 
+<!-- coolcode:guide -->
+Download an official CMF export, open it locally and correct its column mapping before filtering or adding rows to the research queue. A funded-project row is not proof of release or cancellation, and the imported file and queue stay in the current tab.
+<!-- /coolcode:guide -->
+
 A browser-local CoolCode workbench for private research into games, films and interactive projects supported by the Canada Media Fund.
 
 1. Open the official [Funded Projects Database](https://cmf-fmc.ca/funded-projects/) and filter by year, program or project.
